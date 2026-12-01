@@ -66,7 +66,7 @@ fn tree(game: u8) -> u16 {
 /// Inventory of the current character. None while the box pointer is not set yet (title screen etc.).
 pub fn read(base: u32) -> Option<Inv> {
     let mut inv = Inv::default();
-    let boxp = unsafe { rd(base + EQUIP_BOX) };
+    let boxp = unsafe { rd(crate::game_menu::gu_data(base, EQUIP_BOX)) };
     if !valid(boxp) {
         return None;
     }
@@ -94,7 +94,7 @@ pub fn read(base: u32) -> Option<Inv> {
             _ => {}
         }
     }
-    let player = unsafe { rd(base + PLAYER) };
+    let player = unsafe { rd(crate::game_menu::gu_data(base, PLAYER)) };
     if valid(player) {
         for p in 0..PARTS {
             let idx = unsafe { half(player + 0x84 + 2 * (p as u32 + 1)) };
@@ -145,8 +145,8 @@ pub fn read(base: u32) -> Option<Inv> {
             }
         }
     }
-    for (global, slots) in [(ITEM_BOX, 2300u32), (POUCH, 50)] {
-        let p = unsafe { rd(base + global) };
+    for (global, slots) in [(ITEM_BOX, 2300u32), (POUCH, 40)] {
+        let p = unsafe { rd(crate::game_menu::gu_data(base, global)) };
         if !valid(p) {
             continue;
         }
